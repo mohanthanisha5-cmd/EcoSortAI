@@ -1312,7 +1312,6 @@ elif page == "AI Recycling Assistant":
 
     elif send_voice and voice_draft.strip():
         user_message = voice_draft.strip()
-        st.session_state.voice_draft = ""
 
     # Generate chatbot response
     if user_message:

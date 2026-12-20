@@ -1,22 +1,32 @@
+
 import os
+import streamlit as st
 from dotenv import load_dotenv
 from google import genai
 
 load_dotenv()
 
-API_KEY = os.getenv("GEMINI_API_KEY")
-
-if not API_KEY:
-    raise ValueError(
-        "GEMINI_API_KEY not found. Please check your .env file."
-    )
-
-client = genai.Client(api_key=API_KEY)
-
 MODEL_NAME = "gemini-3.8-flash"
 
 
+def get_api_key():
+    key = os.getenv("GEMINI_API_KEY")
+
+    if not key:
+        try:
+            key = st.secrets.get("GEMINI_API_KEY")
+        except Exception:
+            key = None
+
+    return key
+
+
 def get_chatbot_response(user_message, language="English"):
+
+    api_key = get_api_key()
+
+    if not api_key:
+        return "Gemini API key is missing. Please configure GEMINI_API_KEY in Streamlit Secrets."
 
     prompt = f"""
     You are EcoSortAI, a friendly AI recycling assistant.
@@ -40,6 +50,8 @@ def get_chatbot_response(user_message, language="English"):
     """
 
     try:
+        client = genai.Client(api_key=api_key)
+
         response = client.models.generate_content(
             model=MODEL_NAME,
             contents=prompt
