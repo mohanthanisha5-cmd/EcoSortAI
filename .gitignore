@@ -1,0 +1,16 @@
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.env
+.streamlit/secrets.toml
+.ipynb_checkpoints/
+dataset/
+runs/
+*.db
+app_backup*.py
+app_before*.py
+*_backup.py
+backup_before_improvements/
+dashboard_update/
+visual_update/
