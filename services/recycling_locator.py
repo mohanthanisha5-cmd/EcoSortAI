@@ -12,6 +12,28 @@ load_dotenv(BASE_DIR / ".env", override=True)
 
 OVERPASS_URL = os.getenv("NEXTGIS_OVERPASS_URL")
 
+@st.cache_data(ttl=86400, show_spinner=False)
+def get_address_from_coordinates(latitude, longitude):
+    geolocator = Nominatim(
+        user_agent="EcoSortAI_RecyclingLocator"
+    )
+
+    try:
+        location = geolocator.reverse(
+            (latitude, longitude),
+            exactly_one=True,
+            timeout=15,
+            addressdetails=True
+        )
+
+        if location:
+            return location.address
+
+        return "Address not available"
+
+    except Exception:
+        return "Address not available"
+
 
 def get_coordinates(place_name):
     geolocator = Nominatim(
@@ -94,24 +116,70 @@ def find_recycling_centres(latitude, longitude, radius=30000):
             else:
                 continue
 
+            
             facility_type = tags.get("amenity", "recycling")
+
+            # Get address details
+            address = tags.get("addr:full")
+
+            if not address:
+                address_parts = [
+                    tags.get("addr:housenumber"),
+                    tags.get("addr:street"),
+                    tags.get("addr:suburb"),
+                    tags.get("addr:city"),
+                    tags.get("addr:postcode"),
+                ]
+                address = ", ".join(
+                    part for part in address_parts if part
+                )
+
+            if not address:
+                address = get_address_from_coordinates(
+                    lat,
+                    lon
+                )
+
+            # Get accepted materials
+            materials = []
+
+            material_names = {
+                "glass": "Glass",
+                "plastic": "Plastic",
+                "paper": "Paper",
+                "cardboard": "Cardboard",
+                "metal": "Metal",
+                "aluminium": "Aluminium",
+                "batteries": "Batteries",
+                "electronics": "Electronics",
+                "clothes": "Clothes",
+                "green_waste": "Green Waste",
+                "organic": "Organic Waste",
+            }
+
+            for key, display_name in material_names.items():
+                if tags.get(f"recycling:{key}") == "yes":
+                    materials.append(display_name)
+
+            if not materials and tags.get("recycling"):
+                materials.append(tags["recycling"].replace(";", ", "))
+
+            accepted_materials = (
+                ", ".join(materials)
+                if materials else "Not specified"
+            )
 
             centres.append({
                 "name": tags.get("name", "Recycling Facility"),
                 "type": facility_type,
                 "latitude": lat,
                 "longitude": lon,
-                "address": tags.get(
-                    "addr:full", "Address not available"
-                ),
+                "address": address,
                 "opening_hours": tags.get(
                     "opening_hours", "Not specified"
                 ),
-                "accepted_materials": tags.get(
-                    "recycling", "Not specified"
-                )
+                "accepted_materials": accepted_materials
             })
-
         return centres
 
     except requests.RequestException as error:

@@ -236,128 +236,31 @@ footer { visibility: hidden; }
 .eco-banner-note span {color:#e0ff9c;}
 
 /* =====================================
-   RESPONSIVE DESIGN - ECOSORTAI
+   ECOSORTAI RESPONSIVE DESIGN
 ===================================== */
 
-/* Tablet screens */
+/* Tablets */
 @media screen and (max-width: 1024px) {
     .main .block-container {
-        padding-left: 1.5rem;
-        padding-right: 1.5rem;
-        padding-top: 1.5rem;
+        padding: 1.5rem;
+        max-width: 100%;
     }
 
     .main-title {
-        font-size: 2.5rem;
-    }
-
-    [data-testid="stHorizontalBlock"] {
-        flex-wrap: wrap;
+        font-size: 2.3rem;
     }
 }
 
-/* Mobile screens */
+/* Mobile phones */
 @media screen and (max-width: 768px) {
-
     .main .block-container {
-        padding: 1rem 0.8rem 2rem 0.8rem;
-    }
-
-    .main-title {
-        font-size: 2rem;
-        letter-spacing: -0.8px;
-        line-height: 1.2;
-    }
-
-    .subtitle {
-        font-size: 0.95rem;
-    }
-
-    /* Stack columns vertically */
-    [data-testid="stHorizontalBlock"] {
-        flex-direction: column;
-        gap: 0.8rem;
-    }
-
-    [data-testid="column"] {
-        width: 100% !important;
-        flex: 1 1 100% !important;
-        min-width: 0 !important;
-    }
-
-    /* Full-width buttons */
-    .stButton > button {
-        width: 100%;
-        min-height: 44px;
-        font-size: 15px;
-    }
-
-    /* Responsive images */
-    [data-testid="stImage"] img {
-        width: 100%;
-        height: auto;
-        border-radius: 14px;
-    }
-
-    /* Responsive input fields */
-    .stTextInput input,
-    .stTextArea textarea,
-    .stSelectbox div {
-        font-size: 16px;
-    }
-
-    /* Tables */
-    [data-testid="stDataFrame"] {
-        overflow-x: auto;
-    }
-
-    /* Reduce unnecessary spacing */
-    h1 {
-        font-size: 1.8rem !important;
-    }
-
-    h2 {
-        font-size: 1.5rem !important;
-    }
-
-    h3 {
-        font-size: 1.2rem !important;
-    }
-}
-
-/* Small mobile screens */
-@media screen and (max-width: 480px) {
-
-    .main .block-container {
-        padding-left: 0.6rem;
-        padding-right: 0.6rem;
-    }
-
-    .main-title {
-        font-size: 1.7rem;
-    }
-
-    .stButton > button {
-        min-height: 46px;
-    }
-}
-
-
-/* ================= MOBILE RESPONSIVE DESIGN ================= */
-
-/* Tablets and mobile phones */
-@media screen and (max-width: 768px) {
-
-    /* Main page spacing */
-    .main .block-container {
-        padding: 1rem 0.8rem 2rem 0.8rem !important;
+        padding: 1rem 0.8rem 2rem !important;
         max-width: 100% !important;
     }
 
-    /* Responsive headings */
     .main-title {
         font-size: 2rem !important;
-        letter-spacing: -0.8px;
+        line-height: 1.2;
     }
 
     .subtitle {
@@ -376,16 +279,37 @@ footer { visibility: hidden; }
         font-size: 1.2rem !important;
     }
 
-    /* Stack columns vertically on mobile */
+    /* Responsive columns */
     [data-testid="stHorizontalBlock"] {
         flex-wrap: wrap !important;
-        gap: 0.8rem !important;
+        gap: 12px !important;
     }
 
     [data-testid="column"] {
-        width: 100% !important;
         min-width: 100% !important;
+        width: 100% !important;
         flex: 1 1 100% !important;
+    }
+
+    /* Buttons */
+    .stButton > button,
+    .stDownloadButton > button,
+    [data-testid="stFormSubmitButton"] > button {
+        width: 100% !important;
+        min-height: 44px !important;
+    }
+
+    /* Images */
+    [data-testid="stImage"] img {
+        max-width: 100% !important;
+        height: auto !important;
+    }
+
+    /* Input fields */
+    .stTextInput input,
+    .stNumberInput input,
+    .stTextArea textarea {
+        font-size: 16px !important;
     }
 
     /* Metric cards */
@@ -394,70 +318,36 @@ footer { visibility: hidden; }
         border-radius: 14px !important;
     }
 
-    /* Buttons */
-    .stButton > button,
-    .stDownloadButton > button,
-    [data-testid="stFormSubmitButton"] > button {
-        width: 100% !important;
-        min-height: 44px;
-        font-size: 0.95rem !important;
-    }
-
-    /* Images */
-    [data-testid="stImage"] img {
-        max-width: 100% !important;
-        height: auto !important;
-        border-radius: 14px !important;
-    }
-
-    /* File uploader and camera */
-    [data-testid="stFileUploader"],
-    [data-testid="stCameraInput"] {
-        padding: 0.5rem !important;
+    .eco-stat-card,
+    .eco-panel {
+        min-height: auto !important;
+        padding: 14px !important;
     }
 
     /* Sidebar */
     [data-testid="stSidebar"] {
-        width: 85vw !important;
         max-width: 320px !important;
     }
 
-    /* Tables and dataframes */
+    /* Tables */
     [data-testid="stDataFrame"],
     [data-testid="stTable"] {
         max-width: 100% !important;
         overflow-x: auto !important;
     }
 
-    /* Form fields */
-    .stTextInput input,
-    .stNumberInput input,
-    .stTextArea textarea {
-        font-size: 16px !important;
-    }
-
-    /* Dashboard cards */
-    .eco-stat-card {
-        min-height: auto !important;
-        padding: 14px !important;
-        gap: 10px !important;
-    }
-
-    .eco-stat-icon {
-        width: 45px !important;
-        height: 45px !important;
-        font-size: 23px !important;
-    }
-
-    /* Prevent horizontal overflow */
+    /* Prevent horizontal scrolling */
     .stApp {
         overflow-x: hidden !important;
     }
+
+    [data-testid="stMarkdownContainer"] {
+        overflow-wrap: anywhere;
+    }
 }
 
-/* Extra-small phones */
+/* Small phones */
 @media screen and (max-width: 480px) {
-
     .main .block-container {
         padding-left: 0.6rem !important;
         padding-right: 0.6rem !important;
@@ -470,48 +360,8 @@ footer { visibility: hidden; }
     div[data-testid="stMetric"] {
         padding: 0.65rem !important;
     }
-
-    [data-testid="stMarkdownContainer"] {
-        overflow-wrap: anywhere;
-    }
 }
 
-@media (max-width: 768px) {
-    .main .block-container {
-        padding: 1rem 0.6rem !important;
-        max-width: 100% !important;
-    }
-
-    [data-testid="stHorizontalBlock"] {
-        flex-wrap: wrap !important;
-        gap: 12px !important;
-    }
-
-    [data-testid="column"] {
-        min-width: 100% !important;
-        width: 100% !important;
-    }
-
-    [data-testid="stImage"] img {
-        width: 100% !important;
-        height: auto !important;
-    }
-
-    .stButton button,
-    .stDownloadButton button {
-        width: 100% !important;
-        min-height: 44px !important;
-    }
-
-    .eco-panel {
-        padding: 14px !important;
-        min-height: auto !important;
-    }
-
-    [data-testid="stDataFrame"] {
-        overflow-x: auto !important;
-    }
-}
 </style>
 """, unsafe_allow_html=True)
 
@@ -1224,7 +1074,7 @@ elif page == "AI Recycling Assistant":
         "Telugu": {"speech": "te-IN", "tts": "te"}
     }
 
-        # Language selection
+    # Language selection
     default_language = st.session_state.get(
         "detected_language",
         "English"
@@ -1233,17 +1083,12 @@ elif page == "AI Recycling Assistant":
     language_options = list(LANGUAGES.keys())
 
     selected_language = st.selectbox(
-        "🌐 Select Your Language",
+        "🌍 Select Voice Language",
         language_options,
         index=language_options.index(default_language)
+        if default_language in language_options else 0,
+        key="voice_language"
     )
-
-    # Initialize voice draft
-    if "voice_draft" not in st.session_state:
-        st.session_state.voice_draft = ""
-
-    # Voice input
-    st.subheader("🎙️ Voice Question")
 
     voice_text = speech_to_text(
         language=LANGUAGES[selected_language]["speech"],
@@ -1255,7 +1100,9 @@ elif page == "AI Recycling Assistant":
     )
 
     if voice_text:
-        st.session_state.voice_draft = voice_text        
+        st.session_state.voice_draft = voice_text
+        st.write("DEBUG - Raw recognized text:", repr(voice_text))
+        st.write("DEBUG - Selected language:", selected_language)        
         try:
             detected_language = detect(voice_text)
 
@@ -1275,7 +1122,7 @@ elif page == "AI Recycling Assistant":
             st.session_state.detected_language = detected_name
 
             st.success(
-                f"🌐 Detected Language: {detected_name}"
+                f"Voice recognized successfully! Detected language: {detected_name}"
             )
 
         except LangDetectException:
@@ -1482,10 +1329,11 @@ elif page == "Recycling Locator":
 
             st_folium(
                 map_object,
-                width=700,
-                height=450,
-                key="recycling_map"
-            )
+   		width=None,
+    		height=450,
+    		use_container_width=True,
+    		key="recycling_map"
+	    )
 
             st.write(f"Found {len(centres)} mapped centres.")
 
